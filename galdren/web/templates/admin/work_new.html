@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Новая работа — GALDREN UNIVERSE{% endblock %}
+{% block content %}
+<section class="section container">
+  <a class="back-link" href="{{ url_for('admin.works') }}">← Портфолио</a>
+  <p class="eyebrow">УПРАВЛЕНИЕ / ПУБЛИКАЦИИ</p>
+  <h1>{{ 'Изменить работу.' if work else 'Новая работа.' }}</h1>
+  <form class="form-card form-stack" method="post" action="{{ url_for('admin.update_work', work_id=work['id']) if work else url_for('admin.new_work') }}" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Изображение <input type="file" name="image" accept="image/png,image/jpeg,image/webp,image/gif" {{ 'required' if not work else '' }}></label>
+    <label>Название <input type="text" name="caption" maxlength="300" value="{{ work['caption'] if work else '' }}" placeholder="Например: айдентика кофейни"></label>
+    <label>Категория <input type="text" name="category" maxlength="80" value="{{ work['category'] or 'Дизайн' if work else 'Дизайн' }}" required></label>
+    {% if work %}<label>Статус <select name="status">{% for status in ['draft', 'published', 'public', 'hidden', 'rejected', 'archived'] %}<option value="{{ status }}" {{ 'selected' if work['status'] == status else '' }}>{{ status }}</option>{% endfor %}</select></label>{% endif %}
+    <button class="button button-dark" type="submit">{{ 'Сохранить работу ↗' if work else 'Добавить в портфолио ↗' }}</button>
+  </form>
+</section>
+{% endblock %}

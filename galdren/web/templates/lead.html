@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}Заявка #{{ lead['id'] }} — GALDREN UNIVERSE{% endblock %}
+{% block content %}<section class="detail-page container"><a class="back-link" href="{{ url_for('accounts.my_orders') }}">← К заявкам</a><p class="eyebrow">ЗАЯВКА #{{ lead['id'] }} / {{ lead['status'] }}</p><h1>{{ lead['name'] }}</h1><div class="detail-bottom"><p>{{ lead['task'] }}</p><span class="status-pill">{{ lead['status'] }}</span></div>{% if lead['order_id'] %}<p>Заказ #{{ lead['order_id'] }} связан с этой заявкой.</p>{% endif %}{% if order and order['status'] in ('closed', 'done') %}<a class="text-link" href="{{ url_for('accounts.lead_review', lead_id=lead['id']) }}">Оставить отзыв →</a>{% endif %}</section>{% endblock %}

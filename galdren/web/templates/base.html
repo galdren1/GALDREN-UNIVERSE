@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f1e9" data-theme-color>
+  <title>{% block title %}GALDREN UNIVERSE — цифровая компания{% endblock %}</title>
+  <meta name="description" content="GALDREN UNIVERSE — дизайн и цифровые решения для проектов с характером.">
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg', v='tidal') }}" type="image/svg+xml">
+  <script src="{{ url_for('static', filename='theme-init.js') }}"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='tidal.css') }}">
+</head>
+<body class="route-{{ request.blueprint or 'error' }} route-{{ (request.endpoint or 'error').split('.')[-1] }}">
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="{{ url_for('public.home') }}" aria-label="GALDREN UNIVERSE — главная"><span class="brand-mark tidal-mark" aria-hidden="true"></span><span>GALDREN UNIVERSE<span class="brand-dot">.</span></span></a>
+      <nav id="main-nav" class="main-nav" aria-label="Основная навигация">
+        <a href="{{ url_for('public.works') }}">Работы</a>
+        <a href="{{ url_for('public.profile', username='GALDREN') }}">Студия</a>
+        <a href="{{ url_for('public.order_new') }}">Обсудить проект</a>
+        <a href="{{ url_for('support.support_home') }}">Поддержка</a>
+        {% if current_user %}<a class="mobile-account" href="{{ url_for('accounts.my_orders') }}">Мои заявки</a>
+        {% if current_user['role'] == 'admin' %}<a class="mobile-account" href="{{ url_for('admin.dashboard') }}">Управление</a>{% endif %}{% endif %}
+      </nav>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Включить тёмную тему" aria-pressed="false" title="Переключить тему"><span data-theme-icon aria-hidden="true">☾</span><span class="theme-toggle-label">Тема</span></button>
+      <div class="account-nav">
+        {% if current_user %}
+          <a class="account-link" href="{{ url_for('accounts.me') }}">{{ current_user['username'] }}</a>
+          {% if current_user['role'] == 'admin' %}<a class="admin-link" href="{{ url_for('admin.dashboard') }}">Управление</a>{% endif %}
+          <form class="inline-form" method="post" action="{{ url_for('accounts.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="text-button" type="submit">Выйти</button></form>
+        {% else %}
+          <a class="account-link" href="{{ url_for('accounts.login') }}">Войти</a>
+        {% endif %}
+      </div>
+      <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav" data-menu-toggle><span></span><span></span></button>
+    </div>
+  </header>
+  <main id="main">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}<div class="container flash-stack" aria-live="polite">{% for category, message in messages %}<p class="flash flash-{{ category }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-top"><a class="brand brand-footer" href="{{ url_for('public.home') }}"><span class="brand-mark tidal-mark" aria-hidden="true"></span><span>GALDREN UNIVERSE<span class="brand-dot">.</span></span></a><p>Айдентика, сайты<br>и цифровые продукты.</p><div class="footer-links"><a href="{{ url_for('public.works') }}">Работы</a><a href="{{ url_for('support.support_home') }}">Поддержка</a><a href="{{ url_for('public.order_new') }}">Новый проект</a></div></div>
+    <div class="container footer-bottom"><span>© {{ 2026 }} GALDREN UNIVERSE</span><span>Дизайн и разработка</span><a href="{{ url_for('public.profile', username='GALDREN') }}">О компании ↗</a></div>
+  </footer>
+  <script src="{{ url_for('static', filename='site.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

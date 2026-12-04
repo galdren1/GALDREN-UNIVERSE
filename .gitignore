@@ -1,0 +1,55 @@
+# Credentials and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# User and production data, including SQLite sidecar/journal files
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+
+# Python bytecode and environments
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+instance/
+uploads/
+backups/
+.coverage
+htmlcov/
+
+# Logs, temporary files, and editor/OS metadata
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Private infrastructure and local work products
+private/
+reports/
+*.pfx
+*.p12
+id_rsa
+id_ed25519
+*.zip
+*.tar
+*.tar.gz
+*.sqlite-journal
+.envrc
+.vscode/
+.idea/

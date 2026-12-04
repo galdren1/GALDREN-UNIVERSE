@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block title %}GALDREN UNIVERSE — цифровая студия{% endblock %}
+{% block content %}
+<section class="tidal-hero" data-tidal aria-labelledby="tidal-title">
+  <img class="tidal-poster" src="{{ url_for('static', filename='tidal-field.webp') }}" width="1600" height="900" alt="" fetchpriority="high">
+  <canvas class="tidal-canvas" aria-hidden="true"></canvas>
+  <div class="tidal-hero-content container">
+    <p class="eyebrow">Независимая цифровая студия</p>
+    <h1 id="tidal-title">GALDREN<br><em>UNIVERSE</em></h1>
+    <div class="tidal-hero-bottom">
+      <p>Айдентика, сайты и цифровые продукты.</p>
+      <div class="tidal-hero-controls">
+        <a class="tidal-index-link" href="#services">Смотреть направления <span aria-hidden="true">↓</span></a>
+        <button class="tidal-motion-toggle" type="button" aria-pressed="false" hidden>Пауза анимации</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="tidal-services container section" id="services">
+  <div class="tidal-section-head"><p class="eyebrow">Направления</p><h2>От образа<br>до интерфейса<span>.</span></h2></div>
+  <div class="tidal-index">
+    {% for title, description, labels in [
+      ('Айдентика', 'Разрабатываем визуальную систему, которая связывает разные точки контакта с брендом.', 'Знак · Типографика · Носители'),
+      ('Веб-дизайн', 'Проектируем структуру и интерфейсы, в которых легко ориентироваться.', 'Структура · Прототип · UI'),
+      ('Разработка', 'Собираем адаптивные сайты и подключаем формы, кабинеты и нужные интеграции.', 'Frontend · Backend · Интеграции')
+    ] %}
+    <details class="tidal-entry" name="services" {% if loop.first %}open{% endif %}>
+      <summary><span class="tidal-count">0{{ loop.index }}</span><span>{{ title }}</span><span class="tidal-cross" aria-hidden="true"></span></summary>
+      <div class="tidal-entry-body"><p>{{ description }}</p><small>{{ labels }}</small></div>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+<section class="tidal-archive section" id="portfolio">
+  <div class="container">
+    <div class="tidal-section-head"><p class="eyebrow">Портфолио</p><h2>Архив работ<span>.</span></h2></div>
+    {% if works %}
+      <div class="work-grid">{% for work in works %}
+        <a class="work-card" href="{{ url_for('public.work_detail', work_id=work['id']) }}">
+          <div class="work-image">{% if work['local_file'] or work['file_id'] %}<img src="{{ url_for('public.work_image', work_id=work['id']) }}" alt="{{ work['caption'] or 'Работа GALDREN UNIVERSE' }}" loading="lazy">{% else %}<span class="work-placeholder">GALDREN</span>{% endif %}</div>
+          <div class="work-meta"><h3>{{ work['caption'] or 'Проект GALDREN UNIVERSE' }}</h3><span>{{ work['category'] or 'Цифровой проект' }}</span></div>
+        </a>
+      {% endfor %}</div>
+    {% else %}
+      <div class="tidal-archive-empty"><div class="tidal-contours" aria-hidden="true"></div><p>Здесь появятся работы, открытые для публикации.</p></div>
+    {% endif %}
+    <a class="tidal-index-link" href="{{ url_for('public.works') }}">Открыть портфолио <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+<section class="tidal-about">
+  <div class="container tidal-about-inner">
+    <p class="eyebrow">О студии</p>
+    <h2>Цифровое<br><em>в деталях.</em></h2>
+    <p>Берёмся за задачу целиком или подключаемся там, где не хватает дизайна или разработки. За форму, код и запуск отвечает одна студия.</p>
+    <a class="tidal-index-link" href="{{ url_for('public.profile', username='GALDREN') }}">Открыть профиль студии <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+<section class="tidal-process container section">
+  <div class="tidal-section-head"><p class="eyebrow">Сотрудничество</p><h2>Как идёт<br>проект<span>.</span></h2></div>
+  <div class="tidal-index">
+    {% for title, description in [
+      ('Знакомство', 'Уточняем задачу, аудиторию и ограничения.'),
+      ('План', 'Фиксируем объём, сроки, стоимость и точки согласования.'),
+      ('Производство', 'Показываем результат по этапам, собираем замечания и проверяем детали.'),
+      ('Запуск', 'Передаём проект и инструкции. При необходимости помогаем с публикацией.')
+    ] %}
+    <details class="tidal-entry" name="process" {% if loop.first %}open{% endif %}>
+      <summary><span class="tidal-count">0{{ loop.index }}</span><span>{{ title }}</span><span class="tidal-cross" aria-hidden="true"></span></summary>
+      <div class="tidal-entry-body"><p>{{ description }}</p></div>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+{% if reviews %}
+<section class="section container review-section">
+  <div class="section-heading"><h2>Отзывы</h2></div>
+  <div class="review-grid">{% for review in reviews %}<article class="review-card"><p class="stars" aria-label="Оценка {{ review['stars'] }} из 5">{{ '★' * (review['stars']|int) }}</p><blockquote>«{{ review['rtext'] }}»</blockquote><p class="review-author">{{ review['name'] or 'Клиент GALDREN UNIVERSE' }}</p></article>{% endfor %}</div>
+</section>
+{% endif %}
+<section class="tidal-contact section">
+  <div class="container"><p class="eyebrow">Новый проект</p><h2>Что задумали?</h2><p>Опишите задачу и оставьте контакт. Обсудим следующий шаг.</p><a class="button button-primary" href="{{ url_for('public.order_new') }}">Оставить заявку</a></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='tidal.js') }}" defer></script>{% endblock %}

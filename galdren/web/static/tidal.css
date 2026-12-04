@@ -1,0 +1,100 @@
+.tidal-mark,.topbar .tidal-mark,.site-footer .tidal-mark {width:27px;height:25px;clip-path:polygon(0 41%,100% 0,100% 20%,0 62%,0 81%,100% 40%,100% 60%,0 100%)}
+.route-home .topbar {background:#080e18;color:#eff5fc}
+.route-home .theme-toggle {background:#111c2c;color:#edf5ff;border-color:#53617a}
+.tidal-hero {background:#060d19;color:#eff5fc;position:relative;isolation:isolate;min-height:min(850px,calc(100svh - 75px));display:grid;align-items:end;overflow:hidden}
+.tidal-poster,.tidal-canvas,.tidal-hero::after {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.tidal-hero::after {content:"";z-index:0;background:linear-gradient(180deg,#07122219 0%,transparent 34%,#060b12a6 69%,#060b12 100%)}
+.tidal-canvas {opacity:0}
+.tidal-active .tidal-canvas {opacity:1}
+.tidal-hero-content {isolation:isolate;z-index:1;padding-block:clamp(195px,36vh,430px) 25px}
+.tidal-hero .eyebrow,.tidal-about .eyebrow {color:#b4d6eb}
+.tidal-hero h1 {font-size:clamp(54px,13.35vw,211px);line-height:.77;letter-spacing:-.088em;font-weight:840;margin:0 0 30px}
+.tidal-hero h1 em {font-style:normal;color:#e8f4ff;display:inline-block;margin-left:clamp(0px,12vw,180px)}
+.tidal-hero-bottom {display:flex;justify-content:space-between;align-items:center;border-top:1px solid #a6d7f155;padding-top:20px;gap:14px}
+.tidal-hero-bottom p {margin:0;color:#d4e4f0;font-size:clamp(15px,2vw,24px)}
+.tidal-index-link {display:inline-flex;align-items:center;gap:18px;border-bottom:1px solid currentColor;padding-bottom:6px;font-weight:650;font-size:14px;width:fit-content}
+.tidal-index-link:hover {color:var(--forest)}
+.tidal-services,.tidal-process {display:grid;grid-template-columns: minmax(0, .8fr) minmax(0,1.2fr);gap:clamp(20px,7vw,100px)}
+.tidal-section-head h2,.tidal-about h2,.tidal-contact h2 {margin:0;font-size:clamp(43px,6.6vw,108px);line-height:.93;font-weight:730;letter-spacing:-.065em;overflow-wrap:anywhere}
+.tidal-section-head h2 span,.tidal-contact h2 span {color:var(--forest)}
+.tidal-index {border-top:1px solid var(--line);align-self:center}
+.tidal-entry {border-bottom:1px solid var(--line)}
+.tidal-entry summary {cursor:pointer;list-style:none;padding:19px 0;display:grid;grid-template-columns:3rem 1fr 1.4rem;gap:13px;align-items:center;font-size:clamp(22px,3vw,40px);font-weight:620;letter-spacing:-.04em}
+.tidal-entry summary::-webkit-details-marker {display:none}
+.tidal-entry summary:hover,.tidal-entry[open] summary {color:var(--forest)}
+.tidal-count {font:13px var(--mono);letter-spacing:.07em;color:var(--muted)}
+.tidal-cross {position:relative;width:19px;height:19px}
+.tidal-cross::before,.tidal-cross::after {content:"";position:absolute;left:2px;right:2px;top:9px;height:1px;background:currentColor}
+.tidal-cross::after {transform:rotate(90deg)}
+.tidal-entry[open] .tidal-cross::after {transform:rotate(0)}
+.tidal-entry-body {padding:0 1rem 22px 3.8rem;max-width:60ch;color:var(--muted)}
+.tidal-entry-body p {font-size:16px;margin-bottom:8px}
+.tidal-entry-body small {font:12px var(--mono)}
+.tidal-archive {background:var(--white);border-block:1px solid var(--line)}
+.tidal-archive .tidal-section-head {margin-bottom:30px}
+.tidal-archive .tidal-index-link {margin-top:24px}
+.tidal-archive-empty {position:relative;display:grid;align-items:end;min-height:clamp(230px,35vw,470px);isolation:isolate;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+.tidal-archive-empty p {margin:24px;z-index:1;max-width:28ch;color:var(--ink);background:var(--paper);width:fit-content;padding:6px}
+.tidal-contours {position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 68% 115%,transparent 0 14px,var(--line) 15px 16px,transparent 17px 30px);mask-image:linear-gradient(125deg,transparent 6%,#000 82%)}
+.tidal-about {color:#f3f8ff;background:#0b1524 url("tidal-field.webp") center 48% / cover;position:relative;isolation:isolate}
+.tidal-about::before {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#071320f5,#06101bc4 50%,#07132037);z-index:-1}
+.tidal-about-inner {padding-block:clamp(75px,13vw,200px)}
+.tidal-about h2 em {font-family:Georgia,serif;font-weight:400;color:#bae6ff}
+.tidal-about p:not(.eyebrow) {max-width:44ch;font-size:18px;margin:24px 0;color:#dfebf7}
+.tidal-contact {background:var(--ink);color:var(--paper)}
+.tidal-contact .eyebrow {color:inherit}
+.tidal-contact p:not(.eyebrow) {margin:20px 0}
+.route-works .empty-state {background:repeating-radial-gradient(ellipse at 105% 110%,transparent 0 20px,var(--line) 21px 22px,transparent 23px 42px) var(--white);min-height:240px;padding:clamp(24px,6vw,80px)}
+.route-works .page-hero,.route-profile .profile-banner {border-bottom:1px solid var(--line)}
+.route-admin .admin-nav {border-left:3px solid var(--accent);padding-left:12px}
+.route-accounts .auth-card,.route-public .form-card,.route-support .form-card {border-top:3px solid var(--accent)}
+@media(max-width:850px) {.route-home .main-nav {background:#0b1524}}
+@media(max-width:680px) {
+  .tidal-hero {min-height:min(730px,calc(100svh - 66px))}
+  .tidal-hero-content {padding-block:clamp(115px,34svh,360px) 20px}
+  .tidal-hero h1 {font-size:clamp(43px,13.4vw,86px);margin-bottom:20px}
+  .tidal-hero h1 em {margin-left:0}
+  .tidal-hero-bottom {align-items:flex-start;flex-direction:column}
+  .tidal-services,.tidal-process {grid-template-columns:1fr}
+  .tidal-entry-body {padding-left:3.1rem}
+  .tidal-entry summary {grid-template-columns:2.3rem 1fr 1.4rem}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .tidal-hero h1 {animation:tidal-in .62s cubic-bezier(.2,.7,.25,1) both}
+  .tidal-cross::after,.tidal-canvas {transition:transform .23s ease,opacity .28s ease}
+  @keyframes tidal-in {from {opacity:0;transform:translateY(14px)} to {opacity:1;transform:none}}
+  @view-transition {navigation:auto}
+}
+
+/* Split the sign into three distinct rays at its smallest size. */
+body .brand .tidal-mark {
+  width:29px;height:26px;
+  clip-path:polygon(0 40%,100% 0,100% 16%,0 56%,0 66%,100% 26%,100% 42%,0 82%,0 92%,100% 52%,100% 68%,0 100%);
+}
+.tidal-hero h1 {letter-spacing:-.063em}
+.route-home .brand-dot,.route-home .main-nav a:hover,.route-home .tidal-index-link:hover {color:#b0e8ff}
+@media(min-width:1200px) {.tidal-hero h1 {font-size:clamp(54px,12.8vw,202px)}}
+
+.tidal-hero-controls {display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.tidal-motion-toggle {color:#d4e4f0;border:1px solid #a6d7f155;background:#071320a8;padding:8px 11px;font:inherit;font-size:12px;cursor:pointer}
+.tidal-motion-toggle:hover,.tidal-motion-toggle:focus-visible {border-color:#b0e8ff;color:#fff}
+@media (prefers-reduced-motion:no-preference) {
+  .tidal-arrive {animation:tidal-arrive .7s cubic-bezier(.2,.72,.24,1) both}
+  .tidal-index.tidal-arrive {animation-delay:.09s}
+  .tidal-entry[open] .tidal-entry-body {animation:tidal-open .34s cubic-bezier(.2,.72,.24,1) both}
+  .tidal-hero-content>.eyebrow {animation:tidal-in .64s cubic-bezier(.2,.7,.25,1) both}
+  .tidal-hero-bottom {animation:tidal-in .64s .12s cubic-bezier(.2,.7,.25,1) both}
+  .tidal-index-link span,.tidal-entry summary {transition:transform .28s ease,color .2s ease}
+  .tidal-index-link:hover span,.tidal-index-link:focus-visible span {transform:translate(3px,2px)}
+  @keyframes tidal-arrive {from{opacity:.42;transform:translateY(25px)}to{opacity:1;transform:none}}
+  @keyframes tidal-open {from{opacity:.35;transform:translateY(-7px)}to{opacity:1;transform:none}}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tidal-hero .tidal-canvas,.tidal-hero .tidal-motion-toggle {display:none}
+}
+
+/* Keep the footer legible on both light and dark surfaces. */
+.site-footer .footer-top > p {color:var(--muted)}
+.site-footer .footer-bottom a,.site-footer .footer-links a:hover {color:var(--forest)}
+.site-footer .brand .tidal-mark {background:var(--accent)}
