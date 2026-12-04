@@ -93,3 +93,8 @@ python -m galdren.cli backup-db --database instance/dev.db --destination instanc
 - [Безопасность](SECURITY.md)
 - [Копии и восстановление](BACKUP_AND_RESTORE.md)
 - [История релизов](CHANGELOG.md)
+
+## Лицензия
+
+Исходный код и техническая документация доступны по [лицензии MIT](LICENSE).
+Название, логотип, баннер и фирменная графика описаны отдельно в [BRAND_ASSETS.md](BRAND_ASSETS.md).
