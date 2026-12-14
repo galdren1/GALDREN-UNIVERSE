@@ -1,10 +1,24 @@
-# GALDREN UNIVERSE 2.0
+# GALDREN UNIVERSE
 
 [![CI](https://github.com/galdren1/GALDREN-UNIVERSE/actions/workflows/ci.yml/badge.svg)](https://github.com/galdren1/GALDREN-UNIVERSE/actions/workflows/ci.yml)
 
-![Главная GALDREN UNIVERSE на локальной тестовой базе](docs/screenshots/home.webp)
+**[Сайт студии](https://galdren.duckdns.org/) · [Каталог продуктов](https://galdren.duckdns.org/portfolio) · [Обновления](https://galdren.duckdns.org/updates)**
 
-Новая модульная версия цифровой студии GALDREN. Сайт Flask и Telegram-бот
+## Продукты студии
+
+| Продукт | Где открыть |
+| --- | --- |
+| GALDREN UNIVERSE | [Сайт и портфолио](https://galdren.duckdns.org/) |
+| GALDREN CINEMA | [Кейс кинотрекера](https://galdren.duckdns.org/portfolio/cinema) |
+| Telegram-бот GALDREN | [@galdren0_bot](https://t.me/galdren0_bot) |
+| Bluetooth Battery | [Релизы для Windows](https://github.com/galdren1/galdren-bluetooth-battery/releases) |
+| Mini Player | [Релизы для Windows](https://github.com/galdren1/galdren-mini-player/releases) |
+
+## Публичный исходный код
+
+Этот репозиторий содержит открытый снимок платформы 2.0. Актуальный интерфейс и обновления студии доступны на рабочем сайте.
+
+Сайт цифровой студии GALDREN. Сайт Flask и Telegram-бот
 работают через общий слой бизнес-операций и одну SQLite-базу.
 
 ## Возможности
